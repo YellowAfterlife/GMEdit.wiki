@@ -20,6 +20,7 @@ Project-wide:
 | Shortcut (main) | Shortcut (alt.) | Description  |
 | --- | --- | ---
 | Shortcut (main) | Shortcut (alt.) | Description  |
+| Ctrl + R | | Reload project (if changes were made externally)
 | Ctrl + T | | Open resource search
 | Ctrl + Shift + F | | Open global search
 | Ctrl + W | | Close project (if no tabs are open)
