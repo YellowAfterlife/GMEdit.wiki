@@ -47,8 +47,8 @@ Code folding:
 | Alt + F2 | | Collapse/expand the nearest fold
 | Alt + L | | Fold selected text
 | Alt + Shift + L | | Unfold everything in selection
-| Alt + M | | Fold all
-| Alt + U | | Unfold all
+| Ctrl + M | | Fold all
+| Ctrl + U | | Unfold all
 
 Code editing:
 
