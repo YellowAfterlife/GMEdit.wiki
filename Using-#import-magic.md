@@ -63,6 +63,14 @@ Reads `#import` rules from the specified file. Files are read from `#import` sub
 
 Import files can also `#import` other files, which allows for flexible reuse of rules between different parts of game code.
 
+## global.gml
+
+As an exception from usual rules, you can have a "global" import file by creating a "global.gml" file in #import subdirectory (type `#import "global"` and middle-click "global" to quickly open it).
+
+Any rules defined in this file will be automatically applied to all code in the project.
+
+Needless to say, you should be careful with this so that you don't override your own code.
+
 ## Additional notes
 * `#import` only affects the scope (script/event/moment) that it's declared in.
 * `#import` can be applied to any "global" identifier - functions, constants, assets, macros, global variables, even keywords (that said, be careful).
