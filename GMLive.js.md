@@ -1,4 +1,4 @@
-[GMLive-web](https://yal.cc/r/gml/) is a tool for testing snippets of GML code right in a browser.
+[GMLive.js](https://yal.cc/r/gml/) is a tool for testing snippets of GML code right in a browser.
 
 [The way it works](https://yal.cc/introducing-gmlive/) is that it compiles GML code to JS much like GameMaker itself does, and then links it to GM's HTML5 runtime. This allows the generated code to use the built-in functions and be called accordingly.
 
