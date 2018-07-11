@@ -1,0 +1,42 @@
+Complimentary to [#import magic](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic), type magic allows to further improve the readability and shorten the code.
+
+First, when you declare a variable, you can specify it's type after a name:
+```haxe
+var v:Type;
+// or:
+var v:Type = value;
+// or with #args magic:
+#args v:Type, ?z:Type, q:Type = value
+```
+if the "type" is a [namespace](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic#import-compkg-as-alias), you will be able to use any functions from the namespace as "methods":
+```js
+#import string.* as String
+var s:String = "hi";
+return s.repeat(2); // -> string_repeat(s, 2) -> "hihi"
+```
+if the namespace has a function called "create", you can also use a keyword "new" on the namespace, and it'll translate to that:
+```js
+#import ds_grid.* as Grid
+return new Grid(4, 4); // -> ds_grid_create(4, 4)
+```
+
+---
+If you specify an enum as a type instead, you can do `.field` access with constant names from enum as if it was a lightweight object:
+```js
+enum Vec2 { x, y, sizeof }
+var v:Vec2 = argument0;
+v.x = 1; // -> v[@Vec2.x]
+return v.y; // -> v[Vec2.y]
+```
+if your enum ends with a separate constant to mark the number of other constants inside of it, you can use `Type()` to construct an empty copy of it:
+```js
+enum Vec2 { x, y, sizeof }
+var v:Vec2 = Vec2(); // -> array_create(Vec2.sizeof);
+```
+and you can import scripts/functions on top of them:
+```js
+enum Vec2 { x, y, sizeof }
+#import vec2.* in Vec2 // where you have vec2_create(x, y), vec2_add(v, x, y)
+var v:Vec2 = new Vec2(2, 3); // -> vec2_create(2, 3)
+return v.add(new Vec2(4, 5)); // -> vec2_add(v, vec2_create(4, 5))
+```
