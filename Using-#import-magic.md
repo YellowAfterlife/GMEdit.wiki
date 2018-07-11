@@ -35,7 +35,7 @@ That is, doing
 would allow you to use `set_return_long_description` instead of `steam_ugc_query_set_return_long_description`.
 
 ## #import com.pkg.* as alias
-Makes all items starting with `com_pkg_` available as `alias.name`.
+Makes all items starting with `com_pkg_` available as `alias.name`, namespace style.
 That is, doing
 ```js
 #import physics_particle_group.* as pg
@@ -47,6 +47,11 @@ If you are using this for camel-cased names, you can omit the final dot. That is
 #import scrHyperCrystal* as HC
 ```
 would allow you to use `HC.Spawn()` instead of `scrHyperCrystalSpawn()`
+
+## #import com.pkg.some as ns.alias
+Much like the regular `#import path as alias` but adds it to the namespace.
+
+Useful for adding items from multiple sources to the same namespace.
 
 ## #import com.pkg.*
 A mix of above two, auto-decides short alias for each item starting with specified prefix. That is, if you do
