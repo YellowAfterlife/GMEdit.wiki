@@ -51,7 +51,11 @@ would allow you to use `HC.Spawn()` instead of `scrHyperCrystalSpawn()`
 ## #import com.pkg.some as ns.alias
 Much like the regular `#import path as alias` but adds it to the namespace.
 
-Useful for adding items from multiple sources to the same namespace.
+Useful for adding items from multiple sources to the same namespace for [type magic](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-type-magic) - for example,
+```
+#import string.* in String
+#import sha1_string_utf8 in String.sha1
+```
 
 ## #import com.pkg.*
 A mix of above two, auto-decides short alias for each item starting with specified prefix. That is, if you do
