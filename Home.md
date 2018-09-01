@@ -62,6 +62,11 @@ return scr_some_package_two(2);
 var v:Grid = new Grid(4, 4);
 v.set(0, 0, "hi");
 var r = v.get(0, 0);
+
+enum Some { one, two, sizeof }
+var v:Some = Some();
+v.one = 1;
+r = v.two;
 ```
 
 </td><td>
@@ -70,6 +75,11 @@ var r = v.get(0, 0);
 var v = ds_grid_create(4, 4);
 ds_grid_set(v, 0, 0, "hi");
 var r = ds_grid_get(v, 0, 0);
+
+enum Some { one, two, sizeof }
+var v = array_create(Some.sizeof);
+v[@Some.one] = 1;
+r = v[Some.two];
 ```
 
 </td></tr>
