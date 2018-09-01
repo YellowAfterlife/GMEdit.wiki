@@ -1,7 +1,7 @@
 While inline/lambda functions are [on the roadmap](https://help.yoyogames.com/hc/en-us/articles/231719448-RoadMap), GML doesn't support them just yet. However, if you've already checked the other wiki pages here, you might know where this is going.
 
 ## General idea
-
+The premise is simple enough - when you save a file, GMEdit puts your `#lambda` scripts into an extension. When you open the file, GMEdit extracts them from the extension for ease of editing. Let's suppose you have the following:
 
 ```js
 #event create
@@ -10,7 +10,7 @@ on_click = #lambda { trace("hello!") };
 #event mouse_left_press
 script_execute(on_click);
 ```
-So, if you were then to inspect your event in GMS, it might look like so:
+If you were then to inspect your event in GMS, it might look like so:
 ```js
 on_click = __lf_obj_test_create_;
 ```
