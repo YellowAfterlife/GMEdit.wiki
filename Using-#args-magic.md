@@ -29,12 +29,12 @@ One restriction here is that the values may not span multiple lines.
 which will produce
 ```cs
 var a = argument[0];
-var b; if (argument_count >= 1) b = argument[1]; else b = 4;
+var b; if (argument_count > 1) b = argument[1]; else b = 4;
 ```
 on GMS1 and
 ```cs
 var a = argument[0];
-var b = argument_count >= 1 ? argument[1] : 4;
+var b = argument_count > 1 ? argument[1] : 4;
 ```
 on GMS2.
 
@@ -46,12 +46,12 @@ If you specifically want an argument to default to `undefined` if not provided, 
 which will produce
 ```cs
 var a = argument[0];
-var b; if (argument_count >= 1) b = argument[1]; else b = undefined;
+var b; if (argument_count > 1) b = argument[1]; else b = undefined;
 ```
 on GMS1 and
 ```cs
 var a = argument[0];
-var b = argument_count >= 1 ? argument[1] : undefined;
+var b = argument_count > 1 ? argument[1] : undefined;
 ```
 on GMS2.
 
