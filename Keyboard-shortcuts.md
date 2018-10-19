@@ -24,6 +24,13 @@ Project-wide:
 | Ctrl + Shift + F | | Open global search
 | Ctrl + W | | Close project (if no tabs are open)
 
+Code in general:
+
+| Shortcut (main) | Shortcut (alt.) | Description  |
+| --- | --- | ---
+| Ctrl + Alt + H | | Show raw list of keyboard shortcuts |
+| Ctrl + , | | Code editor settings |
+
 Code navigation:
 
 | Shortcut (main) | Shortcut (alt.) | Description  |
