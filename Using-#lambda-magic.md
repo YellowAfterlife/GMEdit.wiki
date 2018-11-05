@@ -21,6 +21,13 @@ while the extension's GML file would have the actual script and a bit of metadat
  { trace("hello!") }
 ```
 
+## Setting up
+
+* Add a new extension called `gmedit_lambda`
+
+  (right-click Extensions section in resource tree)
+* Add a placeholder GML file to it
+
 ## Normal use
 The shortest syntax for lambdas is just like so:
 ```js
