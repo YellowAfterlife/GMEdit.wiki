@@ -74,4 +74,4 @@ Code editing:
 | Tab | | Indent selection
 | Shift + Tab | | Outdent selection
 
-(WIP)
+Also see: [keyboard shortcuts that come from the code editor](https://github.com/ajaxorg/ace/wiki/Default-Keyboard-Shortcuts)
