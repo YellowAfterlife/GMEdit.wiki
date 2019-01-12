@@ -42,7 +42,7 @@ return v.add(new Vec2(4, 5)); // -> vec2_add(v, vec2_create(4, 5))
 ```
 ---
 Since January 2019 update, you can also use `#import com.pkg.some in NS:name` syntax to be able to do
-```
+```haxe
 #import buffer_* in Buffer:
 #import buffer_create in Buffer.create
 #import buffer_get_address in Buffer:ptr
