@@ -40,3 +40,13 @@ enum Vec2 { x, y, sizeof }
 var v:Vec2 = new Vec2(2, 3); // -> vec2_create(2, 3)
 return v.add(new Vec2(4, 5)); // -> vec2_add(v, vec2_create(4, 5))
 ```
+---
+Since January 2019 update, you can also use `#import com.pkg.some in NS:name` syntax to be able to do
+```
+#import buffer_* in Buffer:
+#import buffer_create in Buffer.create
+#import buffer_get_address in Buffer:ptr
+var b:Buffer = new Buffer(64, buffer_grow, 1);
+some_func(b.ptr(), b.tell());
+```
+without turning every non-type-magic `buffer_tell(buf)` into `Buffer.tell(buf)`
