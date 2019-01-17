@@ -1,6 +1,6 @@
 Complimentary to [#import magic](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic), type magic allows to further improve the readability and shorten the code.
 
-First, when you declare a variable, you can specify it's type after a name:
+First, when you declare a variable, you can specify its type after a name:
 ```haxe
 var v:Type;
 // or:
