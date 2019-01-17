@@ -16,6 +16,16 @@ A theme by Ludorverr
 
 ---
 
+## Monokai
+
+![](https://raw.githubusercontent.com/9Morello/gmedit_monokai/master/screenshots/smaller_screenshot.png)
+
+A Monokai-like theme for GMEdit
+
+[Download](https://github.com/9Morello/gmedit_monokai)
+
+---
+
 Submission format:
 ```md
 
