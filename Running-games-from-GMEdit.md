@@ -1,4 +1,4 @@
-GameMaker does not allow external software to call it's compiler directly, but you can have a small [AutoIt](https://www.autoitscript.com/site/autoit/) script that hits F5 ("run game" keyboard shortcut) in the associated GM window when you hit F5 in GMEdit:
+GameMaker does not allow external software to call its compiler directly, but you can have a small [AutoIt](https://www.autoitscript.com/site/autoit/) script that hits F5 ("run game" keyboard shortcut) in the associated GM window when you hit F5 in GMEdit:
 ```au3
 $bound = False
 $suffix = " - GMEdit"
