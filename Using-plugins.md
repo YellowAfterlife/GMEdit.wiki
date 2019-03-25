@@ -6,7 +6,7 @@ For convenience and implementation constraints, GMEdit plugins are pretty much j
 
 ## Installing plugins
 
-Much like themes, plugins are installed by placing their directories into "plugins" directory in GMEdit's application data directory (%APPDATA%\AceGM\GMEdit\plugins on Windows, /Users/<username>/Library/Application Support/AceGM/GMEdit/plugins). You can quickly get to the directory by clicking "manage" next to theme list in Preferences, going one folder up, and then entering the "plugins" folder.
+Much like themes, plugins are installed by placing their directories into "plugins" directory in GMEdit's application data directory (%APPDATA%\AceGM\GMEdit\plugins on Windows, /Users/***username***/Library/Application Support/AceGM/GMEdit/plugins). You can quickly get to the directory by clicking "manage" next to theme list in Preferences, going one folder up, and then entering the "plugins" folder.
 
 Expected layout is like so:
 ```
