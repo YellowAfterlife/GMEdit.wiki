@@ -23,3 +23,19 @@ This defines how auto-completion filtering works.
   So, if you wanted to only get `device_mouse_` functions but not `ds_map_` ones, you could write `dmO`/`DMo` (`d*_mo*`) or `dEm`/`DeM` (`de*_m*`).
 
   For convenience, this completion mode can also access full matches in global variables (`gsv` -> `global.someVar`).
+
+## Backups
+
+GMEdit can make a backup copy of your code whenever you save a file.
+
+Such backups are stored in `#backups` subdirectory of the project and can be accessed through file manager or by right-clicking a file tab and picking "Backups".
+
+This is not a substitute for version control, but a mechanism to prevent loss of short-term changes.
+
+Specifics, in order:
+
+- GMS1 is, unfortunately, eager to overwrite external changes on any occasion.  
+  Essentially, when you open a resource in GMS1, it caches it in the memory, and may later decide to flush that to disk, overwriting any external changes. For this reason GMEdit will keep two backups of GMS1 files by default.
+- GMS2 is much better with external changes.  
+  Ticking "Automatically reload changed files" in "File > Preferences > General Settings" will save you from pretty much all trouble. Still, you may find it desirable to have a backup _just in case_.
+- For custom modes (see: [Nuclear Throne Together](https://yal.cc/ntt-modding-faq/)), there is very little that can go wrong, as no other software is writing into the file(s).
