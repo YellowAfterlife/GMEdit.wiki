@@ -1,6 +1,6 @@
 Complimentary to [#import magic](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic), type magic allows to further improve the readability and shorten the code.
 
-First, when you declare a variable, you can specify its type after a name:
+First, when you declare a local variable, you can specify its type after a name:
 ```haxe
 var v:Type;
 // or:
@@ -19,6 +19,7 @@ if the namespace has a function called "create", you can also use a keyword "new
 #import ds_grid.* as Grid
 return new Grid(4, 4); // -> ds_grid_create(4, 4)
 ```
+Note that **type magic only works with local variables**.
 
 ---
 If you specify an enum as a type instead, you can do `.field` access with constant names from enum as if it was a lightweight object:
