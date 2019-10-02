@@ -26,6 +26,16 @@ A Monokai-like theme for GMEdit
 
 ---
 
+## Dracula
+
+![](https://user-images.githubusercontent.com/731492/66066993-53a6d700-e553-11e9-80da-3587031cdcc2.png)
+
+An elegant adaptation of a popular code editor theme.
+
+[Download](https://github.com/YellowAfterlife/dracula-gmedit)
+
+---
+
 Submission format:
 ```md
 
