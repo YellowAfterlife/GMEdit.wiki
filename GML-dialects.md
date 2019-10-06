@@ -4,7 +4,7 @@ Recent GMEdit versions (starting with Sep 2019) can aid with that by introducing
 
 ## Installing dialects
 
-* Open Preferences, scroll to the "Other useful things" (bottom of the list), click "GML dialects directory"
+* Open Preferences (in the main menu `☰`), scroll to the "Other useful things" (bottom of the list), click "GML dialects directory"
 * Unzip your downloaded dialect to thatdirectory so that you have .../GMEdit/api/<dialect name>/config.json
 * Click "Reload GMEdit" in the same section
 
