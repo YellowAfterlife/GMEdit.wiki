@@ -78,12 +78,12 @@ show_debug_message(view_get_yview(0));
 ## Special variables
 Macro functions support a number of magic variables in `@@name` format:
 
-* `@@FILE`: Name of the current file as a string
-* `@@HERE`: Name of the current resource, literal (can be used to self-reference)
-* `@@DATE`: Date of changing the file
-* `@@TIME`: Time of changing the file
-* `@@LINE`: Line that the macro-function was called from
-* `@@LINE_STR`: Same as above, but as a string
+* `@@__FILE__`: Name of the current file as a string
+* `@@__HERE__`: Name of the current resource, literal (can be used to self-reference)
+* `@@__DATE__`: Date of changing the file via GMEdit
+* `@@__TIME__`: Time of changing the file via GMEdit
+* `@@__LINE__`: Line that the macro-function was called from
+* `@@__LINE_STR__`: Same as above, but as a string
 * `@@argument`, `@@argument_count`, `@@argument#`: Lets you use script arguments inside your macros
 * `@@yourArgName`: Turns the argument "value" into a string
 
