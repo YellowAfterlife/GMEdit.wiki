@@ -5,12 +5,14 @@ Check out the "Pages" section on the right side.
 Here's a small breakdown of additional language features that GMEdit offers on top of GML:
 
 <table><tbody><tr>
-<th>Feature</th>
-<th>What you can do</th>
-<th>Instead of what</th>
-</tr><tr><td>
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23args-magic">#args</a>
-</td><td>
+<th width="100%" colspan="2">Feature name</th>
+</tr><tr>
+<th width="50%">What you can do</th>
+<th width="50%">Instead of what</th>
+</tr>
+<tr><td colspan="2" align="center">
+<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23args-magic">#args</a> (argument shorthand)
+</td></tr><tr><td>
 
 ```js
 #args a, b
@@ -30,9 +32,28 @@ var b = argument_count > 1 ? argument[1] : 4;
 var c = argument_count > 2 ? argument[2] : undefined;
 ```
 
+</td></tr>
+
+<tr><td colspan="2" align="center">
+<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-template-strings">Template strings</a> (with expression insertion)
 </td></tr><tr><td>
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic">#import</a>
+
+```haxe
+draw_text(5, 5, `health: $hp/$maxhp`);
+```
+
 </td><td>
+
+```js
+draw_text(5, 5, my_script("health: %/%", hp, maxhp));
+```
+
+</td></tr>
+
+
+<tr><td colspan="2" align="center">
+<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic">#import</a> (aliases / packages)
+</td></tr><tr><td>
 
 ```js
 #import variable_instance_get as v_get
@@ -54,9 +75,11 @@ scr_some_package_one(1);
 return scr_some_package_two(2);
 ```
 
+</td></tr>
+
+<tr><td colspan="2" align="center">
+<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-type-magic">Typed local variables</a> (method shorthand)
 </td></tr><tr><td>
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-type-magic">types</a>
-</td><td>
 
 ```js
 var v:Grid = new Grid(4, 4);
@@ -83,9 +106,10 @@ r = v[Some.two];
 ```
 
 </td></tr>
-<tr><td>
+
+<tr><td colspan="2" align="center">
 <a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23lambda-magic">inline functions</a>
-</td><td>
+</td></tr><tr><td>
 
 ```js
 on_click = #lambda { trace("hi!"); }
@@ -108,9 +132,26 @@ trace("bye!");
 ```
 
 </td></tr>
-<tr><td>
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23gmcr-magic">coroutines</a>
-</td><td>
+
+<tr><td colspan="2" align="center">
+<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23mfunc-magic">#mfunc</a> (macros with arguments)
+</td></tr><tr><td>
+
+```js
+#mfunc swap(a, b) { var __swap = a; a = b; b = __swap; }
+var a = 1, b = 2;
+show_debug_message(string(a) + " " + string(b)); // 1 2
+swap(a, b);
+show_debug_message(string(a) + " " + string(b)); // 2 1
+```
+
+</td><td align="center">
+Scripts or manual insertion,<br>depending on the macro.
+</td></tr>
+
+<tr><td colspan="2" align="center">
+<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23gmcr-magic">coroutines</a> (scripts that can be suspended/resumed)
+</td></tr><tr><td>
 
 ```js
 /// array_foreach(array)
@@ -128,28 +169,16 @@ while (array_foreach(iter)) {
 }
 ```
 
-</td><td>
-
-[For practical reasons, you wouldn't do this to yourself](https://gist.github.com/YellowAfterlife/52759fc0071360de803e0e9169e8a0ee)
-
-</td></tr>
-
-</tbody></table>
-
-<!--template
-<tr><td>
-<a href=""></a>
-</td><td>
-
-```js
-
-```
-
-</td><td>
-
-```js
-
-```
+</td><td align="center">
+<a href="https://gist.github.com/YellowAfterlife/52759fc0071360de803e0e9169e8a0ee">
+For practical reasons,<br>you wouldn't do this to yourself
+</a>
 
 </td></tr>
+
+<!-- template
+<tr><td colspan="2" align="center">
+
+</td></tr><tr>
 -->
+</tbody></table><!-- end of table -->
