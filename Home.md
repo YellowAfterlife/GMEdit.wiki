@@ -28,8 +28,10 @@ Here's a small breakdown of additional language features that GMEdit offers on t
 var a = argument0, b = argument1;
 // optional arguments:
 var a = argument[0];
-var b = argument_count > 1 ? argument[1] : 4;
-var c = argument_count > 2 ? argument[2] : undefined;
+var b = argument_count > 1
+    ? argument[1] : 4;
+var c = argument_count > 2
+    ? argument[2] : undefined;
 ```
 
 </td></tr>
@@ -45,7 +47,8 @@ draw_text(5, 5, `health: $hp/$maxhp`);
 </td><td>
 
 ```js
-draw_text(5, 5, my_script("health: %/%", hp, maxhp));
+draw_text(5, 5, my_script(
+    "health: %/%", hp, maxhp));
 ```
 
 </td></tr>
@@ -57,7 +60,7 @@ draw_text(5, 5, my_script("health: %/%", hp, maxhp));
 
 ```js
 #import variable_instance_get as v_get
-var v = v_get(self, "some");
+var v=v_get(id,"x");
 // multiple items:
 #import scr_some_package.* as Pkg
 Pkg.one(1);
@@ -68,7 +71,7 @@ return Pkg.two(2);
 
 ```js
 // [transformed to in saved file]
-var v = variable_instance_get(self, "some");
+var v=variable_instance_get(id,"x");
 // multiple items:
 
 scr_some_package_one(1);
