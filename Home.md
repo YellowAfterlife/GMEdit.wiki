@@ -138,11 +138,11 @@ trace("bye!");
 </td></tr><tr><td>
 
 ```js
-#mfunc swap(a, b) { var __swap = a; a = b; b = __swap; }
-var a = 1, b = 2;
-show_debug_message(string(a) + " " + string(b)); // 1 2
+#mfunc swap(a, b) { var _z=a;a=b;b=_z;}
+var a = "1", b = "2";
+show_debug_message(a + " " + b); // 1 2
 swap(a, b);
-show_debug_message(string(a) + " " + string(b)); // 2 1
+show_debug_message(a + " " + b); // 2 1
 ```
 
 </td><td align="center">
