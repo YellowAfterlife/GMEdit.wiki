@@ -5,10 +5,10 @@ Check out the "Pages" section on the right side.
 Here's a small breakdown of additional language features that GMEdit offers on top of GML:
 
 <table><tbody><tr>
-<th width="100%" colspan="2">Feature name</th>
+<th colspan="2">Feature name</th>
 </tr><tr>
-<th width="50%">What you can do</th>
-<th width="50%">Instead of what</th>
+<th>What you can do</th>
+<th>Instead of what</th>
 </tr>
 <tr><td colspan="2" align="center">
 <a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23args-magic">#args</a> (argument shorthand)
