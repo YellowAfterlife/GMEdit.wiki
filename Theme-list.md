@@ -46,6 +46,16 @@ One Dark theme for GMEdit.
 [Download](https://github.com/erryox/onedark-gmedit/releases)
 
 ---
+## Sublimate
+![](https://raw.githubusercontent.com/iiviigames/Sublimate/master/img/sublimate_gmedit.gif)
+
+> A dark, Pavlov-oriented, Palenight-inspired theme.  
+> Made with &hearts; by [iivii](https://github.com/iiviigames)  
+> Versions will exist for other editors as well, but it is exclusive to GMEdit for now.
+
+[Download](https://github.com/iiviigames/Sublimate/)
+
+---
 
 Submission format:
 ```md
