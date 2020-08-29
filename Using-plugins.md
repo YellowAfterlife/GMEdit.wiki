@@ -54,8 +54,13 @@ The most important thing here is the init function, which will be called after a
 ### API
 
 * [Supported plugin data-object fields](https://github.com/GameMakerDiscord/GMEdit/blob/master/src/plugins/PluginData.hx) (passed to GMEdit.register)
-* [General GMEdit events](https://github.com/GameMakerDiscord/GMEdit/blob/master/src/plugins/PluginEvents.hx)
-    (you can use GMEdit.on/GMEdit.off to bind/unbind event listeners)
+* [General GMEdit events](https://github.com/GameMakerDiscord/GMEdit/blob/master/src/plugins/PluginEvents.hx) - these are used like so:
+  ```js
+  GMEdit.on("projectOpen", function(e) {
+    console.log("Project opened: ", e.project);
+  });
+  // and GMEdit.off to unbind
+  ```
 * [Global GMEdit class](https://github.com/GameMakerDiscord/GMEdit/blob/master/src/plugins/PluginAPI.hx)
 * [Ace](https://ace.c9.io/): `ace` global object, `aceEditor` (GMEdit's primary editor instance), GMEdit.aceTools ([GMEdit-specific helpers](https://github.com/GameMakerDiscord/GMEdit/blob/master/src/ace/AceTools.hx))
 * Anything else: you can access arbitrary Haxe-generated code through `$gmedit` object - for example, if you wanted to call [Preferences](https://github.com/GameMakerDiscord/GMEdit/blob/master/src/ui/Preferences.hx).open(), you would do `$gmedit["ui.Preferences"].open()`.  
