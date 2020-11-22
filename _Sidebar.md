@@ -1,3 +1,3 @@
-### Syntax extensions:
+**Syntax extensions:**
 
 * [Type magic](Using-type-magic)
