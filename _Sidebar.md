@@ -1,3 +1,4 @@
-**Syntax extensions:**
+## Syntax extensions:
 
-* [Type magic](Using-type-magic)
+* [#args](Using-%23args-magic)
+* [Local types](Using-type-magic)
