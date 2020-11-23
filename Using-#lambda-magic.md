@@ -1,4 +1,6 @@
-While inline/lambda functions are [on the roadmap](https://help.yoyogames.com/hc/en-us/articles/231719448-RoadMap), GML doesn't support them just yet. However, if you've already checked the other wiki pages here, you might know where this is going.
+**GMS≥2.3 note:** This GMEdit feature has been superseded by [native function literal support](https://yal.cc/gamemaker-2-3-syntax-in-details/#function).
+
+While older versions of GameMaker lack ability to easily organize inline and related scripts, that is a fixable oversight.
 
 ## General idea
 The premise is simple enough - when you save a file, GMEdit puts your `#lambda` scripts into an extension. When you open the file, GMEdit extracts them from the extension for ease of editing. Let's suppose you have the following:
