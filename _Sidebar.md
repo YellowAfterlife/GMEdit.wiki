@@ -6,10 +6,25 @@
 * [#import](Using-%23import-magic) (namespaces and aliases)
 * [var v:Type](Using-type-magic) (local variable types)
 * [#mfunc](Using-%23mfunc-magic) (macros with arguments)
+* [#gmcr](Using-%23gmcr-magic) (coroutines)
+* [@hint](Using-@hint-comments) (better autocomp for 2.3)
 
 ## Customization:
 
 * [Preferences](preferences)
-* [Plugins](Using-plugins) ([plugin list](Plugin-list))
-* [GML dialects](GML-dialects)
+* [Keyboard shortcuts](Keyboard-shortcuts)
+* [Themes](Using-themes)
+* [Plugins](Using-plugins)
+* [Custom GML dialects](GML-dialects)
+* [Code snippets](Using-snippets)
 
+## User-created:
+
+* [User-created theme list](Theme-list)
+* [User-created plugin list](Plugin-list)
+
+## Other:
+
+* [Running games from GMEdit](Running-games-from-GMEdit)
+* [GMLive badges](GMLive-in-GMEdit)
+* [GMLive.js](GMLive.js)
