@@ -106,11 +106,20 @@ function Array() {
     }
     return this;
 }
+/// @hint Array(...values)
+/// @hint Array:(index, ?newValue)
+/// @hint Array:resize(newsize)
+/// @hint Array:toString()->string
 function scr_hello() {
     var a = array("a", "b", "c");
-    trace(a(1)); // b
-    a(1, "hi!");
-    a.resize(4);
+    trace(a(1)); // getter, returns "b"
+    a(1, "hi!"); // setter, changes item 1
+    a.resize(4); // 
     trace(a); // [ "a","hi!","c",0 ]
 }
 ```
+This is obviously fairly exotic, but can be handy for an occasion.
+
+## Notes
+
+* When using `/// @hint Type(...)` or `/// @hint new Type(...)` specifically, hint-comment should be after the `globalvar` or `#macro` declaration of the base field.
