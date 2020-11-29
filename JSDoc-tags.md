@@ -87,7 +87,7 @@ scr_name(); /// @implements
 ```
 As result, syntax highlighting and auto-completion information will include fields from the said interface.
 
-
+A constructor/object can have any number of interfaces; interfaces themselves may implement other interfaces.
 
 **Example (2.3 constructor and a named interface):**
 ```js
