@@ -2,6 +2,15 @@ GMEdit supports [standard](http://docs2.yoyogames.com/source/_build/1_overview/3
 
 On this page, `[text]` inside "syntax" examples means that something is optional.
 
+### Table of contents:
+
+- [@param](#param): function arguments
+- [@returns](#returns): return types
+- [@interface](#interface): declare script as interface
+- [@implements](#implements): implement an interface
+- [@self](#self): indicate type of `self` in scripts
+- [@hint](#hint): advanced uses (GMS≥2.3)
+
 ## @param
 
 This tag is pretty consistent with how the base IDE works.
@@ -22,7 +31,7 @@ Rest-argument (allowing 0 or more additional arguments to be added at the end) c
 Any additional text after the argument name is considered to be the description and is currently unused.
 
 **Examples:**
-```
+```js
 /// @param an_arg
 /// @param {int} a_number
 /// @param ?optional_arg
@@ -42,19 +51,6 @@ Marks the return type for a script/function.
 This doesn't affect anything, but the type will be shown inside auto-completion and argument help.
 
 **Aliases:** `@return`
-
-## @hint
-
-Hint at variables, functions, constructors, interfaces, or anything else that is not or cannot be automatically inferred from your source code.
-
-**Syntax:**
-```js
-/// @hint [new] [Type][.:][field][(...arguments)[->returnType]] [description]
-/// @hint TypeName extends ParentTypeName
-/// @hint TypeName implements InterfaceName
-```
-
-[See the dedicated wiki page for more information](Using-@hint-comments).
 
 ## @interface
 Marks a script as an interface, for use with `@implements`.
@@ -89,6 +85,10 @@ Indicates that a constructor or an object implements an interface.
 /// @implements {InterfaceName}
 scr_name(); /// @implements
 ```
+As result, syntax highlighting and auto-completion information will include fields from the said interface.
+
+
+
 **Example (2.3 constructor and a named interface):**
 ```js
 /// @implements {IMovable}
@@ -126,3 +126,16 @@ function scr_move(input_x, input_y) {
 /// @self {obj_some}
 // after saving, writing `self.` here would now bring up variables from obj_some
 ```
+
+## @hint
+
+Hint at variables, functions, constructors, interfaces, or anything else that is not or cannot be automatically inferred from your source code.
+
+**Syntax:**
+```js
+/// @hint [new] [Type][.:][field][(...arguments)[->returnType]] [description]
+/// @hint TypeName extends ParentTypeName
+/// @hint TypeName implements InterfaceName
+```
+
+[See the dedicated wiki page for more information](Using-@hint-comments).
