@@ -126,6 +126,7 @@ function scr_move(input_x, input_y) {
 /// @self {obj_some}
 // after saving, writing `self.` here would now bring up variables from obj_some
 ```
+**Aliases:** `@this`
 
 ## @hint
 
