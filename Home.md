@@ -1,6 +1,6 @@
 Welcome to the GMEdit wiki!
 
-Check out the "Pages" section on the right side.
+Check out the sidebar on the right side for a categorized view.
 
 Here's a small breakdown of additional language features that GMEdit offers on top of GML:
 
