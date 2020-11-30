@@ -4,6 +4,8 @@ This might make it tempting to structure your code in object-oriented way... unt
 
 This feature further builds upon [local variable types](Using-type-magic) along with its own syntax.
 
+In and out of 2.3, `@hint` can also be used to mark fields of `globalvar`s or macros.
+
 ## General idea
 
 If you tell GMEdit which variables/functions your type has, GMEdit will use that information to show you just that;
@@ -33,8 +35,8 @@ and then wrote `var v:Vec2;`, saved (for GMEdit to take note of added type), and
 
 Comment syntax is as following:
 ```js
-/// @hint [new] [Type][.:][field][(...arguments)[->returnType]] [...description]
-1          2     3     4   5      6              7               8
+/// @hint [new] [TypeName][.:][field][(...arguments)[->returnType]] [...description]
+1          2     3         4   5      6              7               8
 ```
 1. Comment start and `@hint` meta.
    Spaces can vary.
@@ -48,6 +50,16 @@ Comment syntax is as following:
 7. If the field is a function, you may specify a return type.  
    This should contain no spaces; `->` arrow will be converted to `➜`.
 8. Optional short description, which will be shown in auto-completion popups on a second line.
+
+A few special versions are also available:
+```js
+/// @hint TypeName extends ParentTypeName
+```
+Marks `ParentTypeName` as parent of `TypeName`, inheriting any non-static variables (much like object/struct inheritance would)
+```js
+/// @hint TypeName implements InterfaceName
+```
+Adds `InterfaceName` to list of `TypeName`'s interfaces, much like [@implements](JSDoc-tags#implements) would.
 
 ## Examples
 
@@ -120,6 +132,6 @@ function scr_hello() {
 ```
 This is obviously fairly exotic, but can be handy for an occasion.
 
-## Notes
+## Notes and limitations
 
 * When using `/// @hint Type(...)` or `/// @hint new Type(...)` specifically, hint-comment should be after the `globalvar` or `#macro` declaration of the base field.
