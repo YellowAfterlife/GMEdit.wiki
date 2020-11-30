@@ -19,7 +19,7 @@ Variables are collected as following:
 - Parent (be it object parent or struct parent) variables are included automatically.  
 - Non-parent relationships can be indicated via [@implements](JSDoc-tags#implements).
 - Given multiple variable defintions, GMEdit will display information about "nearest" one  
-  (own variable > variables from interfaces > variables from parent > variables from parent's interfaces)
+  (own variables > variables from interfaces > variables from parent > variables from parent's interfaces)
 - Anything that is not picked up automatically can be indicated via [@hint](Using-@hint-comments).
 
 ## Examples
@@ -60,15 +60,37 @@ function scr_enemy_ai() {
 ```
 
 ### Interfaces
+Suppose you had a pair of functions that represent things that you might assign into constructors/objects:
 ```js
+/// @interface {IHorsable}
 function scr_init_horsable() {
 	neigh = function(magnitude) { throw "not implemented!" }
 }
 
+/// @interface
 function scr_twovars() {
 	oneVar = 1;
+	twoVar = 2;
 }
 ```
+(in 2.2, make that two scripts with `/// @interface` inside the script and replace function(){} by another script)
+
+You would then be able to mark them for inclusion in auto-completion and highlighting by doing the following in Create event of an object:
+```js
+/// @implements {IHorsable}
+scr_twovars(); /// @implements
+myVar = "hi!";
+```
+Or, for constructors,
+```js
+/// @implements {IHorsable}
+function Some() constructor {
+	// ...
+	scr_twovars(); /// @implements
+	myVar = "hi!";
+}
+```
+which would then show you `myVar`, `oneVar`, `twoVar`, and `neigh(magnitude)` when typing `self.`.
 
 ## Notes and limitations:
 
