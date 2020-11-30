@@ -1,3 +1,9 @@
+## Better workflow:
+
+* [Smart auto-completion](Smart-completion)
+* [JSDoc tags](JSDoc-tags) (incl. additional ones)
+* [@hint tag](Using-@hint-comments) (mostly 2.3)
+
 ## Syntax extensions:
 
 * [\`vals: $v1 $v2\`](Using-template-strings) (template strings)
@@ -7,7 +13,6 @@
 * [var v:Type](Using-type-magic) (local variable types)
 * [#mfunc](Using-%23mfunc-magic) (macros with arguments)
 * [#gmcr](Using-%23gmcr-magic) (coroutines)
-* [@hint](Using-@hint-comments) (better autocomp for 2.3)
 
 ## Customization:
 
