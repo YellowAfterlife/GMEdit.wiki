@@ -8,6 +8,7 @@
 
 * [\`vals: $v1 $v2\`](Using-template-strings) (template strings)
 * [#args](Using-%23args-magic) (pre-2.3 named arguments)
+* [??=](Using-%3F%3F=-operator) (for 2.3 optional arguments)
 * [#lambda](Using-%23lambda-magic) (pre-2.3 function literals)
 * [#import](Using-%23import-magic) (namespaces and aliases)
 * [var v:Type](Using-type-magic) (local variable types)
