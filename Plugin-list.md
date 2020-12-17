@@ -51,9 +51,9 @@ Some setup is required compared to GMS2-specific plugin.
 
 ![image](https://user-images.githubusercontent.com/731492/77186020-ef64d900-6ada-11ea-94af-4af7bca2bfe6.png)
 
-Various single-purpose plugins. Using [repository descriptions userscript](https://yellowafterlife.itch.io/bitbucket-repo-descriptions) is recommended for optimal reading experience.
+Various single-purpose plugins for features that are cool for an occasion.
 
-[BitBucket category](https://bitbucket.org/account/user/yal_cc/projects/GMEX)
+[GitHub organization](https://github.com/YAL-GMEdit)
 
 ---
 
