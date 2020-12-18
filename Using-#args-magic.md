@@ -1,4 +1,4 @@
-**GMS≥2.3 note:** This GMEdit feature has been superseded by [native named argument support](https://yal.cc/gamemaker-2-3-syntax-in-details/#named-arguments) and [??=](Using-%3F%3F=-operator) operator.
+**GMS≥2.3 note:** This GMEdit feature has been superseded by [native named argument support](https://yal.cc/gamemaker-2-3-syntax-in-details/#named-arguments) and [??= operator](Using-%3F%3F=-operator).
 
 ## General idea
 `#args` magic allows to largely streamline the process of writing code that assigns arguments into temporary variables.
