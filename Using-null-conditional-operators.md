@@ -24,15 +24,6 @@ With support for expressions, variable access, array access, and all the various
 | `?[#` | `grid?[#x, y]`| `(grid != undefined ? grid[#x, y] : undefined)`
 | `?[$` | `struct?[$ field]`| `(struct != undefined ? struct[$ field] : undefined)`
 
-**Notes:**
-
-- `?[` works with every accessor, so it can be used for arrays, grids, lists, maps, structs, and so on.
-- Although `?.` and `?[` check that the context is not `undefined`, they do not check for whether a variable exists / whether the index is in-bounds, so you can still run into errors that way.  
-  For structs/instances, you can get around this by using the 2.3.1 `?[$key]` accessor.  
-  Arrays can be replaced with lists depending on use case.
-- Since `??` does very literally convert into a ternary operator, you should be mindful of operator priority - so `a + b ?? c + d` would convert to `a + b != undefined ? b : c + d` (counting `a` towards condition), but `a + (b ?? c) + d` will be fine.
-- GameMaker does not allow ternary operator chaining so `a ?? b ?? c` will not compile but `a ?? (b ?? c)` or `(a ?? b) ?? c` are fine.
-
 ## Setting up
 
 Since the left-hand expression may have arbitrary complexity and/or side effects, GMEdit uses a little trick - `fn() ?? def` will be compiled to `nc_set(fn()) ? nc_val : def`, where `nc_set` assigns `nc_val` and returns whether the argument is "valid".
@@ -58,6 +49,14 @@ nc_val = argument0;
 return argument0 != undefined && argument0 != noone;
 ```
 Then you would open your Project Properties (from menu or Ctrl+Shift+T), enter your script and variable names (`nc_set` and `nc_val` in this example) under "Syntax Extensions ➜ Null-conditional operators", and that's all! You can now use the syntax and check the transformed code in your saved file.
+
+## Notes
+
+- Although `?.` and `?[` check that the context is not `undefined`, they do not check for whether a variable exists / whether the index is in-bounds, so you can still run into errors that way.  
+  For structs/instances, you can get around this by using the 2.3.1 `?[$key]` accessor.  
+  Arrays can be replaced with lists depending on use case.
+- Since `??` does very literally convert into a ternary operator, you should be mindful of operator priority - so `a + b ?? c + d` would convert to `a + b != undefined ? b : c + d` (counting `a` towards condition), but `a + (b ?? c) + d` will be fine.
+- GameMaker does not allow ternary operator chaining so `a ?? b ?? c` will not compile but `a ?? (b ?? c)` or `(a ?? b) ?? c` are fine.
 
 ## Further reading:
 
