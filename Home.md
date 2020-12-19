@@ -11,7 +11,7 @@ Here's a small breakdown of additional language features that GMEdit offers on t
 <th>Instead of what</th>
 </tr>
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23args-magic">#args</a> (argument shorthand)
+<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23args-magic">#args</a> (argument shorthand for pre-2.3)
 </td></tr><tr><td>
 
 ```js
@@ -37,11 +37,49 @@ var c = argument_count > 2
 </td></tr>
 
 <tr><td colspan="2" align="center">
+<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-null-conditional-operators">Null-conditional operators</a> (<tt>??</tt>, <tt>?.</tt>, <tt>?[</tt>)
+</td></tr><tr><td>
+
+```haxe
+var h = instance_nearest(x, y, obj_enemy)
+    ?.cur_health ?? 0;
+// (split into two lines to fit GitHub)
+```
+
+</td><td>
+
+```haxe
+var e = instance_nearest(x, y, obj_enemy);
+var h = e != noone ? e.cur_health : 0;
+ 
+```
+
+</td></tr>
+
+<tr><td colspan="2" align="center">
+<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%3F%3F=-operator">Null-conditional assignment</a> (<tt>??=</tt>)
+</td></tr><tr><td>
+
+```haxe
+a ??= b;
+```
+
+</td><td>
+
+```gml
+if (a == undefined) a = b;
+```
+
+</td></tr>
+
+
+<tr><td colspan="2" align="center">
 <a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-template-strings">Template strings</a> (with expression insertion)
 </td></tr><tr><td>
 
 ```haxe
 draw_text(5, 5, `health: $hp/$maxhp`);
+ 
 ```
 
 </td><td>
@@ -111,7 +149,7 @@ r = v[Some.two];
 </td></tr>
 
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23lambda-magic">inline functions</a>
+<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23lambda-magic">inline functions</a> (pre-2.3)
 </td></tr><tr><td>
 
 ```js
