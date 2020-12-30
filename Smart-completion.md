@@ -5,7 +5,8 @@ This works for the following syntactic constructs:
 - `obj_name.field`:  
   As this would find you the first instance of an object type, automatically presents you with associated variables.
 - `self.field`:  
-  Automatically inside objects and 2.3 constructors, or by tagging through [@self](JSDoc-tags#self).
+  Automatically inside objects and 2.3 constructors, or by tagging through [@self](JSDoc-tags#self).  
+  (note: can also be summoned without self-prefix by typing a period `.` [out-of-context](https://yellowafterlife.itch.io/gmedit/devlog/202317/-and-return-checks-for-functions))
 - `a_macro.field` and `a_globalvar.field`:  
   If fields were outlined using [@hint](Using-@hint-comments).
 - `a_local_var.field`:  
