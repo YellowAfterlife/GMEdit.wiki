@@ -41,7 +41,7 @@ Comment syntax is as following:
 1. Comment start and `@hint` meta.
    Spaces can vary.
 2. Optional type for fields.  
-   (note: when using with methods, this is the type of function itself, not the return value)
+   (note: when using with methods, this is the type of function itself, not the return type)
 3. `new` keyword if what you are declaring is a constructor.
 4. Type name.  
    Can be omitted if your hints are inside a top-level function/constructor.
