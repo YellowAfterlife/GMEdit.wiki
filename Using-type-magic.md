@@ -1,14 +1,23 @@
-Complimentary to [#import magic](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic), type magic allows to further improve the readability and shorten the code.
+Complimentary to [#import magic](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic), type magic allows to further improve the readability and shorten the code. It is also used for [smart completion](Smart-completion) and error checking.
 
 First, when you declare a local variable, you can specify its type after a name:
 ```haxe
 var v:Type;
+
 // or:
 var v:Type = value;
+
 // or with #args magic:
 #args v:Type, ?z:Type, q:Type = value
+
+// or with function arguments and/or return types in GMS≥2.3:
+function name(v:Type, z:Type, q:Type)->Type {
+    // (z is undefined by default if not provided)
+    q ??= value;
+    // ...
+}
 ```
-if the "type" is a [namespace](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic#import-compkg-as-alias), you will be able to use any functions from the namespace as "methods":
+if the "type" is an [#import namespace](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic#import-compkg-as-alias), you will be able to use any functions from the namespace as variable's "methods":
 ```js
 #import string.* as String
 var s:String = "hi";
@@ -20,6 +29,7 @@ if the namespace has a function called "create", you can also use a keyword "new
 return new Grid(4, 4); // -> ds_grid_create(4, 4)
 ```
 Note that **type magic only works with local variables**.
+Use [@hint](Using-@hint-comments) or [@is](JSDoc-tags#is) to specify types for global/instance variables.
 
 ---
 If you specify an enum as a type instead, you can do `.field` access with constant names from enum as if it was a lightweight object:
