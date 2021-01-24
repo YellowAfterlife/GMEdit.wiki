@@ -132,6 +132,16 @@ function scr_hello() {
 ```
 This is obviously fairly exotic, but can be handy for an occasion.
 
+## Templates
+
+You can use templates both after types and after fields, e.g.
+
+```js
+/// @hint new ArrayList<T>()
+/// @hint ArrayList<T>:push(...values:T)
+/// @hint ArrayList.create<T>(size:int, ?value:T)->ArrayList<T>
+```
+
 ## Notes and limitations
 
 * When using `/// @hint Type(...)` or `/// @hint new Type(...)` specifically, hint-comment should be after the `globalvar` or `#macro` declaration of the base field.
