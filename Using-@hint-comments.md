@@ -35,21 +35,23 @@ and then wrote `var v:Vec2;`, saved (for GMEdit to take note of added type), and
 
 Comment syntax is as following:
 ```js
-/// @hint [new] [TypeName][.:][field][(...arguments)[->returnType]] [...description]
-1          2     3         4   5      6              7               8
+/// @hint [{type}] [new] [TypeName][.:][field][(...arguments)[->returnType]] [...description]
+1         2        3     4         5   6      7              8               9
 ```
 1. Comment start and `@hint` meta.
    Spaces can vary.
-2. `new` keyword if what you are declaring is a constructor.
-3. Type name.  
+2. Optional type for fields.  
+   (note: when using with methods, this is the type of function itself, not the return value)
+3. `new` keyword if what you are declaring is a constructor.
+4. Type name.  
    Can be omitted if your hints are inside a top-level function/constructor.
-4. `.` to declare a static field (accessed as `Type.field`) or `:` to declare an instance field (accessed as `var v:Type` and then `v.field`).
-5. Field/function name.  
+5. `.` to declare a static field (accessed as `Type.field`) or `:` to declare an instance field (accessed as `var v:Type` and then `v.field`).
+6. Field/function name.  
    Can be omitted (along with `.`) if you want to specify constructor/self-call arguments (more on this later)
-6. If the field is a function, you may also specify arguments.
-7. If the field is a function, you may specify a return type.  
+7. If the field is a function, you may also specify arguments.
+8. If the field is a function, you may specify a return type.  
    This should contain no spaces; `->` arrow will be converted to `➜`.
-8. Optional short description, which will be shown in auto-completion popups on a second line.
+9. Optional short description, which will be shown in auto-completion popups on a second line.
 
 A few special versions are also available:
 ```js
