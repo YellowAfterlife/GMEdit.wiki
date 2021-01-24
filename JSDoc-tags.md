@@ -9,7 +9,9 @@ On this page, `[text]` inside "syntax" examples means that something is optional
 - [@interface](#interface): declare script as interface
 - [@implements](#implements): implement an interface
 - [@self](#self): indicate type of `self` in scripts
-- [@hint](#hint): advanced uses (GMS≥2.3)
+- [@hint](#hint): advanced uses (mostly for GMS≥2.3)
+- [@is](#is): indicate types of instance/struct/global variables
+- [@template](#template): set up template types and type constraints
 
 ## @param
 
@@ -140,3 +142,69 @@ Hint at variables, functions, constructors, interfaces, or anything else that is
 ```
 
 [See the dedicated wiki page for more information](Using-@hint-comments).
+
+## @is
+Specify types of struct, instance, and global variables.
+
+**Syntax:**
+```js
+// in Create or inside a constructor
+varName = value; /// @is {type}
+
+// anywhere
+global.varName = value; /// @is {type}
+globalvar varName; /// @is {type}
+globalvar varName; varName = value; /// @is {type}
+```
+
+**Example:**
+```js
+function Vec2(_x, _y) constructor {
+    x = _x; /// @is {number}
+    y = _y; /// @is {number}
+}
+global.v2 = new Vec2(0, 0); /// @is {Vec2}
+globalvar g_vec2; g_vec2 = new Vec2(0, 0); /// @is {Vec2}
+#macro m_vec2 global.v2
+```
+afterwards, typing `global.v2.`, `g_vec2.`, or `m_vec2.`,
+or typing `var v:Vec2`, saving, and then typing `v.`
+would show you auto-completion for `x`/`y` and check types for them when reading/writing.
+
+## @template
+Specify template types and type constraints for scripts, functions, and constructors.
+```js
+/// @template T1[,T2,...]
+/// @template {ConstraintType} T1[,T2,...]
+```
+
+**Example:**
+If you were to do the following in GMS≤2.2.5 (in a script called `select`)
+```js
+/// @template T
+/// @param {int} index
+/// @param {T} ...values
+/// @returns {T}
+return argument[argument[0] + 1];
+```
+or the following in GMS≥2.3
+```
+/// @template T
+/// @param {int} index
+/// @param {T} ...values
+/// @returns {T}
+function select() {
+    return argument[argument[0] + 1];
+}
+```
+doing `select(i, "a", "b")` would give you a string-typed value and doing `select(i, "a", 0)` would give you a warning due to mixing types.
+
+Or, for constraints with [local type syntactic sugar](https://github.com/Sidorakh/GMEdit/wiki/Using-type-magic)
+```
+/// @template {obj_entity} E
+function find_first_alive_entity(obj:E):E {
+    with (obj) if (hp > 0) return self;
+    return noone;
+}
+```
+and then typing `find_first_alive_entity(obj_player).` would automatically offer you variables from `obj_player`, and trying to pass in an object that is not a descendant of `obj_entity` will show a warning.
