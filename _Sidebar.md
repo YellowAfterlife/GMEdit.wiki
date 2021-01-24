@@ -12,7 +12,7 @@
 * [?? ?. ?\[](Using-null-conditional-operators) (null-conditional operators)
 * [#lambda](Using-%23lambda-magic) (pre-2.3 function literals)
 * [#import](Using-%23import-magic) (namespaces and aliases)
-* [var v:Type](Using-type-magic) (local variable types)
+* [v:Type](Using-type-magic) (local variable types)
 * [#mfunc](Using-%23mfunc-magic) (macros with arguments)
 * [#gmcr](Using-%23gmcr-magic) (coroutines)
 
