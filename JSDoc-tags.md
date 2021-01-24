@@ -188,7 +188,7 @@ If you were to do the following in GMS≤2.2.5 (in a script called `select`)
 return argument[argument[0] + 1];
 ```
 or the following in GMS≥2.3
-```
+```js
 /// @template T
 /// @param {int} index
 /// @param {T} ...values
@@ -200,11 +200,12 @@ function select() {
 doing `select(i, "a", "b")` would give you a string-typed value and doing `select(i, "a", 0)` would give you a warning due to mixing types.
 
 Or, for constraints with [local type syntactic sugar](https://github.com/Sidorakh/GMEdit/wiki/Using-type-magic)
-```
+```js
 /// @template {obj_entity} E
-function find_first_alive_entity(obj:E):E {
+function find_first_alive_entity(obj:E)->E {
     with (obj) if (hp > 0) return self;
     return noone;
 }
 ```
-and then typing `find_first_alive_entity(obj_player).` would automatically offer you variables from `obj_player`, and trying to pass in an object that is not a descendant of `obj_entity` will show a warning.
+and then typing `find_first_alive_entity(obj_player).` would automatically offer you variables from `obj_player`;
+trying to pass in an object that is not a descendant of `obj_entity` will show a warning.
