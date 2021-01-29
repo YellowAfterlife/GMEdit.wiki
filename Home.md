@@ -11,7 +11,7 @@ Here's a small breakdown of additional language features that GMEdit offers on t
 <th>Instead of what</th>
 </tr>
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23args-magic">#args</a> (argument shorthand for pre-2.3)
+<a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-%23args-magic">#args</a> (argument shorthand for pre-2.3)
 </td></tr><tr><td>
 
 ```js
@@ -37,7 +37,7 @@ var c = argument_count > 2
 </td></tr>
 
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-null-conditional-operators">Null-conditional operators</a> (<tt>??</tt>, <tt>?.</tt>, <tt>?[</tt>)
+<a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-null-conditional-operators">Null-conditional operators</a> (<tt>??</tt>, <tt>?.</tt>, <tt>?[</tt>)
 </td></tr><tr><td>
 
 ```haxe
@@ -57,7 +57,7 @@ var h = e != noone ? e.cur_health : 0;
 </td></tr>
 
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%3F%3F=-operator">Null-conditional assignment</a> (<tt>??=</tt>)
+<a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-null-conditional-assignment">Null-conditional assignment</a> (<tt>??=</tt>)
 </td></tr><tr><td>
 
 ```haxe
@@ -74,7 +74,7 @@ if (a == undefined) a = b;
 
 
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-template-strings">Template strings</a> (with expression insertion)
+<a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-template-strings">Template strings</a> (with expression insertion)
 </td></tr><tr><td>
 
 ```haxe
@@ -93,7 +93,7 @@ draw_text(5, 5, my_script(
 
 
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic">#import</a> (aliases / packages)
+<a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-%23import-magic">#import</a> (aliases / packages)
 </td></tr><tr><td>
 
 ```js
@@ -119,7 +119,7 @@ return scr_some_package_two(2);
 </td></tr>
 
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-type-magic">Typed local variables</a> (method shorthand)
+<a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-type-magic">Typed local variables</a> (method shorthand)
 </td></tr><tr><td>
 
 ```js
@@ -149,7 +149,7 @@ r = v[Some.two];
 </td></tr>
 
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23lambda-magic">inline functions</a> (pre-2.3)
+<a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-%23lambda-magic">inline functions</a> (pre-2.3)
 </td></tr><tr><td>
 
 ```js
@@ -175,7 +175,7 @@ trace("bye!");
 </td></tr>
 
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23mfunc-magic">#mfunc</a> (macros with arguments)
+<a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-%23mfunc-magic">#mfunc</a> (macros with arguments)
 </td></tr><tr><td>
 
 ```js
@@ -191,7 +191,7 @@ Scripts or manual insertion,<br>depending on the macro.
 </td></tr>
 
 <tr><td colspan="2" align="center">
-<a href="https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23gmcr-magic">coroutines</a> (scripts that can be suspended/resumed)
+<a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-%23gmcr-magic">coroutines</a> (scripts that can be suspended/resumed)
 </td></tr><tr><td>
 
 ```js
