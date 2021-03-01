@@ -35,3 +35,4 @@
 * [Running games from GMEdit](Running-games-from-GMEdit)
 * [GMLive badges](GMLive-in-GMEdit)
 * [GMLive.js](GMLive.js)
+* [Frequently Asked Questions](FAQ)
