@@ -36,4 +36,4 @@
 * [GMLive badges](GMLive-in-GMEdit)
 * [GMLive.js](GMLive.js)
 * [Frequently Asked Questions](FAQ)
-* [Notes on Electron](Notes on Electron)
+* [Notes on Electron](Notes-on-Electron)
