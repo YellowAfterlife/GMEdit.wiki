@@ -57,6 +57,16 @@ Various single-purpose plugins for features that are cool for an occasion.
 
 ---
 
+## GMEdit Discord RPC
+
+![image](https://github.com/fataliti/GMEdit-Discord-RPC/blob/main/demo.png?raw=true)
+
+Discord status from GMEdit in discord
+
+[GitHub repository](https://github.com/fataliti/GMEdit-Discord-RPC)
+
+---
+
 Submission format:
 ```md
 
@@ -70,3 +80,4 @@ Description
 
 [Download](link to a ZIP or a repository)
 ```
+
