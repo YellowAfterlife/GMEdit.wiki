@@ -89,7 +89,7 @@ Macro functions support a number of magic variables in `@@name` format:
 
 Examples:
 ```js
-#mfunc log(msg) show_debug_message("[" + @@FILE + ":" + @@LINE_STR + "] " + string(msg))
+#mfunc log(msg) show_debug_message("[" + @@__FILE__ + ":" + @@__LINE_STR__ + "] " + string(msg))
 log("hi!"); // -> show_debug_message("[scr_test:2] hi!");
 
 #mfunc dump(val) show_debug_message(@@val + " is " + string(val))
