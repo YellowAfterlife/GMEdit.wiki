@@ -68,4 +68,4 @@ You could make a very tiny plugin to invoke [gml_fmt](https://github.com/sanbox-
 
 ## Can you run GMEdit in a browser?
 
-GMEdit _sort of_ runs in a browser context, but some tweaking may be required, and the end result is subjective - after all, you can't compile/run a game from a browser.
+[Kind of](https://yellowafterlife.github.io/GMEdit/) (see: github-pages branch)! But you can't compile/run games from the browser, so what for?
