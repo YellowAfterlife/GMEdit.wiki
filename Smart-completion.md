@@ -67,7 +67,28 @@ GMEdit has the following special built-in types:
 - `A|B` or `(A|B)`: either of types.  
   So, for example, you can do `number|string`, or even more types.  
   Parentheses are convenient for grouping - e.g. you can use `(A|B|C)[]` to declare an array that contains values of types A, B, or C.  
-  You can cast values of any of types to either-type, but casting from either-type to a specific type requires use of `as`.
+  You can cast values of any of types to either-type, but casting from either-type to a specific type requires use of `as`.    
+  Can also be used `either<A, B...>`.
+- `function<argType1, argType2, ..., returnType>`: a function with a matching signature.  
+  If a function returns nothing, `returnType` can be `void`.  
+  For functions with trailing arguments, use `rest<type>`.  
+  Examples:  
+  ```ts
+  var _clamp:function<number, number, number> = clamp;
+  var _min:function<rest<number>, number> = min;
+  var _show_debug_message:function<any, void> = show_debug_message;
+  ```
+- `[A, B]`: a tuple - that is, a fixed-size array with per-index types.  
+  Since arrays use up memory than structs, they can be beneficial for small sets of data.  
+  Examples:
+  ```haxe
+  var v2:tuple<number, string> = [1, "hi!"];
+  v2[0] = ""; // will warn
+  v2[2] = 0; // also will warn
+  
+  var v3:tuple<x:number, y:number, z:number> = [1, 2, 3]; // with field labels
+  ```
+  Can also be used as `tuple<A, B, ...>`.
   
 ### `X as Y`
 
