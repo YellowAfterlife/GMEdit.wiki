@@ -12,6 +12,8 @@ On this page, `[text]` inside "syntax" examples means that something is optional
 - [@hint](#hint): advanced uses (mostly for GMS≥2.3)
 - [@is](#is): indicate types of instance/struct/global variables
 - [@template](#template): set up template types and type constraints
+- [@typedef](#typedef): set up project-wide type aliases
+- [@init](#init): mark events as containing variable/function definitions
 
 ## @param
 
@@ -209,3 +211,31 @@ function find_first_alive_entity(obj:E)->E {
 ```
 and then typing `find_first_alive_entity(obj_player).` would automatically offer you variables from `obj_player`;
 trying to pass in an object that is not a descendant of `obj_entity` will show a warning.
+
+## @typedef
+
+This allows you to define a shorter and/or more descriptive name for a type.
+```js
+/// @typedef {type} alias
+```
+**Example:** suppose you have a 3d vector type, `tuple<x:number, y:number, z:number>`.  
+That's a bit of text to type every time you use it. So you could make an alias for it via
+```js
+/// @typedef {tuple<x:number, y:number, z:number>} vec3
+```
+and subsequently do `var v:vec3` or `myVec = [1, 2, 3]; /// @is {vec3}`
+
+## @init
+
+By default, GMEdit will pick up variables from Create event for syntax highlighting and auto-completion. With this, however, you can mark another event (such as a User Event) as containing variables.
+```js
+// Create:
+event_user(0);
+an_int = 1;
+```
+User 0:
+```js
+/// @init
+a_string = "hi!";
+```
+This way both `an_int` and `a_string` would show in auto-completion and highlight accordingly.
