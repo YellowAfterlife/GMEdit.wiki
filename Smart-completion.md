@@ -20,11 +20,12 @@ Types and fields are determined as following:
 - **Object and struct variables**  
   GMEdit will automatically pick up variable names declared at top-level (read: not inside `{}`) within Create events and 2.3 constructors, including inheritance.  
   Variable types can be specified using [`@is`](JSDoc-tags#is); additional variables can be indicated using [`@hint`](Using-@hint-comments) or [`@implements`](JSDoc-tags#implements).
+  "Implicit types" can be enabled in linter preferences to auto-derive non-ambiguous types.
 - **Global variables**  
   GMEdit will automatically index `global.name` and `globalvar` declarations. Types can be similarly indicated using `@is`.
 - **Macros**  
   GMEdit is able to expand macros and derive types from code within.
-- `self`  
+- **`self`**  
   Type of `self` is automatically known in objects and constructors and objects
   but can be set using [`@self`](JSDoc-tags#self).  
   (note: you can summon self-specific completions without self-prefix by typing a period `.` [out-of-context](https://yellowafterlife.itch.io/gmedit/devlog/202317/-and-return-checks-for-functions))
@@ -47,9 +48,19 @@ GMEdit has the following special built-in types:
 - `array`, `array<T>`: a generic array or an array of specified type accordingly.  
   You can cast `array<int>` to `array` and vice versa, but not `array<int>` to `array<string>`, for example.  
   You can also use `T[]` in place of `array<T>` for convenience.
+- `ckarray<K, V>`, `CustomKeyArray<K, V>`: an array with a specific key/index type.  
+  This is good for cases when the key is _technically_ an integer (e.g. a resource ID) but doesn't implicitly cast to it as far as type checking goes, e.g.
+  ```ts
+  var spriteData:ckarray<sprite, int> = ...;
+  var a = spriteData[spr_somme]; // OK
+  var b = spriteData[obj_some]; // shows a warning
+  var b = spriteData[0]; // also shows a warning
+  ```
 - `T?` (formally `Null<T>`): specified type or `undefined`.  
   `T` can be cast to `T?`, but casting `T?` back to value requires `as` - e.g. `var v:?int;` .. `i = v as int`.
 - `ds_map<K, V>`, `ds_list<T>`, `ds_grid<T>`, etc.: built-in data structure types.
+- `specified_map<...field:type, defaultType>`: a map with known keys.  
+  GMEdit uses this for different kinds of `async_load`, but you can also use this yourself for JSON - e.g. `specified_map<i:int, s:string, void>` would allow `map[?"i"]` and `map[?"s"]` (and type them accordingly) while forbidding any other key access.
 - `object`: any object/instance can be cast to this type.  
   Handy for [type constraints](JSDoc-tags#template)!
 - `struct`: any struct-based value can be cast to this type.
@@ -79,7 +90,7 @@ GMEdit has the following special built-in types:
   var _show_debug_message:function<any, void> = show_debug_message;
   ```
 - `[A, B]`: a tuple - that is, a fixed-size array with per-index types.  
-  Since arrays use up memory than structs, they can be beneficial for small sets of data.  
+  Since arrays use less memory than structs, they can be beneficial for small sets of data.  
   Examples:
   ```haxe
   var v2:tuple<number, string> = [1, "hi!"];
