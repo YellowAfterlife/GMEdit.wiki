@@ -101,6 +101,22 @@ GMEdit has the following special built-in types:
   ```
   Can also be used as `tuple<A, B, ...>`;  
   If the last type is `rest<something>`, the tuple will accept trailing values.
+- `buffer_auto_type`: a special type for buffer-related functions.  
+  If your function has an argument typed as `buffer_type`, setting a subsequent argument's or return's type to `buffer_auto_type` will dynamically change it based on what type was passed in - e.g. `int` for `buffer_s32` or `string` for `buffer_string`.  
+  ```
+  /// @param {buffer} buf
+  /// @param {buffer_type} type
+  /// @param {buffer_auto_type} value
+  function my_buffer_write(buf, type, value) { ... }
+  // my_buffer_write(buf, buffer_s32, "hi") would show a warning
+  
+  /// @param {buffer} buf
+  /// @param {buffer_type} type
+  /// @returns {buffer_auto_type} value
+  function my_buffer_read(buf, type) { ... }
+  // x = my_buffer_read(buf, buffer_string) would show a warning
+  ```
+  GMEdit uses this for a lot of built-in `buffer_*` functions
   
 ### `X as Y`
 
