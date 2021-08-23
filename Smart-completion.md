@@ -99,7 +99,8 @@ GMEdit has the following special built-in types:
   
   var v3:tuple<x:number, y:number, z:number> = [1, 2, 3]; // with field labels
   ```
-  Can also be used as `tuple<A, B, ...>`.
+  Can also be used as `tuple<A, B, ...>`;  
+  If the last type is `rest<something>`, the tuple will accept trailing values.
   
 ### `X as Y`
 
