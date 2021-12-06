@@ -101,9 +101,18 @@ GMEdit has the following special built-in types:
   ```
   Can also be used as `tuple<A, B, ...>`;  
   If the last type is `rest<something>`, the tuple will accept trailing values.
+- `tuple<enum_name>` or `enum_name: automatic tuple for enum items.  
+  This complements [type magic](Using-type-magic). Types for individual enum items can be defined as following:
+  ```cs
+  enum v_enum_tuple {
+  	an_int, /// @is {int}
+  	a_string, /// @is {string}
+  	sizeof
+  }
+  ```
 - `buffer_auto_type`: a special type for buffer-related functions.  
   If your function has an argument typed as `buffer_type`, setting a subsequent argument's or return's type to `buffer_auto_type` will dynamically change it based on what type was passed in - e.g. `int` for `buffer_s32` or `string` for `buffer_string`.  
-  ```
+  ```js
   /// @param {buffer} buf
   /// @param {buffer_type} type
   /// @param {buffer_auto_type} value
