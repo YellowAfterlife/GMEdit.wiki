@@ -1,4 +1,4 @@
-Complimentary to [#import magic](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic), type magic allows to further improve the readability and shorten the code. It is also used for [smart completion](Smart-completion) and error checking.
+Complementary to [#import magic](https://github.com/GameMakerDiscord/GMEdit/wiki/Using-%23import-magic), type magic allows to further improve the readability and shorten the code. It is also used for [smart completion](Smart-completion) and error checking.
 
 First, when you declare a local variable, you can specify its type after a name:
 ```haxe
