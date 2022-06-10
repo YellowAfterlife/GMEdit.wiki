@@ -175,6 +175,26 @@ trace("bye!");
 </td></tr>
 
 <tr><td colspan="2" align="center">
+<a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-arrow-functions">arrow functions</a> (2.3+)
+</td></tr><tr><td>
+
+```js
+array_sort(arr, (a, b) => a - b);
+ 
+ 
+```
+
+</td><td>
+
+```js
+array_sort(arr, function(a, b) {
+    return a - b;
+});
+```
+
+</td></tr>
+
+<tr><td colspan="2" align="center">
 <a href="https://github.com/YellowAfterlife/GMEdit/wiki/Using-%23mfunc-magic">#mfunc</a> (macros with arguments)
 </td></tr><tr><td>
 
