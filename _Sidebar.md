@@ -11,6 +11,7 @@
 * [??=](Using-null-conditional-assignment) (for 2.3 optional arguments)
 * [?? ?. ?\[](Using-null-conditional-operators) (null-conditional operators)
 * [#lambda](Using-%23lambda-magic) (pre-2.3 function literals)
+* [=>](Using-arrow-functions) (2.3+ function shorthands)
 * [#import](Using-%23import-magic) (namespaces and aliases)
 * [v:Type](Using-type-magic) (local variable types)
 * [#mfunc](Using-%23mfunc-magic) (macros with arguments)
