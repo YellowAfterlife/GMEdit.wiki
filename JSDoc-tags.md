@@ -14,6 +14,7 @@ On this page, `[text]` inside "syntax" examples means that something is optional
 - [@template](#template): set up template types and type constraints
 - [@typedef](#typedef): set up project-wide type aliases
 - [@init](#init): mark events as containing variable/function definitions
+- [@index_redirect](#index_redirect): stop/override indexing process for the current file
 
 ## @param
 
@@ -239,3 +240,35 @@ User 0:
 a_string = "hi!";
 ```
 This way both `an_int` and `a_string` would show in auto-completion and highlight accordingly.
+
+## @index_redirect
+
+Tells the indexer to stop processing the current file (and, optionally, to start processing a different file as if it's a continuation of the current one).
+```js
+/// @index_redirect
+/// @index_redirect path
+```
+This is handy in a few cases:
+
+1. You have code (perhaps auto-generated, or not written by you, or both) that you don't want to see in your auto-completion and generally pretend that it doesn't exist.
+2. You have code that you want to be processed not in the way it looks - most commonly involving macros.
+
+If the path starts with a `/`, it'll be assumed to be relative to the project folder (so that you can do paths like `/notes/mynote/mynote.txt`). Otherwise it's assumed to be relative to the current file's location.
+
+For example, suppose you decided to make yourself a JS-like setTimeout script that's called like `setTimeout(func, delay, arg1, arg2, ...)`. But also you want to get warnings when you mismatch argument types, which isn't something that most editors/programming languages (except C++ and TypeScript) can help you with as template type parameters have to be extracted out of the function type _except_ for the last one (being return type). And if your arguments come before the function, it gets much worse than this. Anyway,
+
+You could create separate variations of the function for different argument counts that in reality are just aliases for the original, like so
+```js
+/// setTimeout_macros
+/// @index_redirect setTimeout_macros.txt
+#macro setTimeout_1 setTimeout
+#macro setTimeout_2 setTimeout
+```
+and then in `setTimeout_macros.txt` (created in script's folder)
+```js
+/// @template A
+function setTimeout_1(fn:function<A,void>, delay:number, arg1:A) {}
+/// @template A,B
+function setTimeout_2(fn:function<A,B,void>, delay:number, arg1:A, arg2:B) {}
+```
+consequently, both `setTimeout`s would warn about passing arguments with type not matching the function's arguments (provided that those were set) as they would warn about passing the wrong number of arguments. And all of this would come at zero runtime cost because those function definitions in a `.txt` file aren't even real code.
