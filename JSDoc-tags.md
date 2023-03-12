@@ -253,7 +253,7 @@ This is handy in a few cases:
 1. You have code (perhaps auto-generated, or not written by you, or both) that you don't want to see in your auto-completion and generally pretend that it doesn't exist.
 2. You have code that you want to be processed not in the way it looks - most commonly involving macros.
 
-If the path starts with a `/`, it'll be assumed to be relative to the project folder (so that you can do paths like `/notes/mynote/mynote.txt`). Otherwise it's assumed to be relative to the current file's location.
+If the path starts with a `/`, it'll be assumed to be relative to the project folder (so that you can do paths like `/notes/mynote/mynote.txt`). Otherwise it's assumed to be relative to the current file's location. Omitting a path just stops indexing the current file with no further action.
 
 For example, suppose you decided to make yourself a JS-like setTimeout script that's called like `setTimeout(func, delay, arg1, arg2, ...)`. But also you want to get warnings when you mismatch argument types, which isn't something that most editors/programming languages (except C++ and TypeScript) can help you with as template type parameters have to be extracted out of the function type _except_ for the last one (being return type). And if your arguments come before the function, it gets much worse than this. Anyway,
 
