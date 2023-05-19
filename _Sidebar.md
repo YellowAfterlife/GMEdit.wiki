@@ -8,8 +8,8 @@
 
 * [\`vals: $v1 $v2\`](Using-template-strings) (template strings)
 * [#args](Using-%23args-magic) (pre-2.3 named arguments)
-* [??=](Using-null-conditional-assignment) (for 2.3 optional arguments)
-* [?? ?. ?\[](Using-null-conditional-operators) (null-conditional operators)
+* [??=](Using-null-conditional-assignment) (for pre-GM2022 optional arguments)
+* [?? ?. ?\[](Using-null-conditional-operators) (pre-GM2022 null-conditional operators)
 * [#lambda](Using-%23lambda-magic) (pre-2.3 function literals)
 * [=>](Using-arrow-functions) (2.3+ function shorthands)
 * [#import](Using-%23import-magic) (namespaces and aliases)
