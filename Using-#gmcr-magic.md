@@ -1,3 +1,7 @@
+## Note
+
+GMEdit's coroutine generator is not up to date with GMS2.3+ syntax and you may instead want to use [Coroutines](https://github.com/JujuAdams/Coroutines) library that achieves a similar result without making the script unreadable in GameMaker IDE.
+
 ## General idea
 Certain ideas benefit from executing them sequentially - for example, if you have a cutscene with a number of effects spawned at different time points, it is desirable to have a simple mechanism to pause for a number of frame in a middle of a script. Similar applies to complex state machines and iteration over data structures - you want to temporarily back out of a script and do something else while preserving it's internal state and resuming from where you've left.
 
