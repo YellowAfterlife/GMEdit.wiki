@@ -1,162 +1,265 @@
-## Note
+A [coroutine](https://en.wikipedia.org/wiki/Coroutine)
+is a kind of a function that you can pause mid-execution and later resume - while maintaining position, local variables, and other context.
 
-GMEdit's coroutine generator is not up to date with GMS2.3+ syntax and you may instead want to use [Coroutines](https://github.com/JujuAdams/Coroutines) library that achieves a similar result without making the script unreadable in GameMaker IDE.
+As far as videogames go, the common uses for coroutines include:
 
-## General idea
-Certain ideas benefit from executing them sequentially - for example, if you have a cutscene with a number of effects spawned at different time points, it is desirable to have a simple mechanism to pause for a number of frame in a middle of a script. Similar applies to complex state machines and iteration over data structures - you want to temporarily back out of a script and do something else while preserving it's internal state and resuming from where you've left.
+1. Iterators  
+   (looping over all contents of something without writing a bunch of boilerplate code every time)
+2. Timing  
+   ("come back here after N frames")
+3. Asynchronous code  
+   ("come back here when there's a reply")
 
-The general solution to such issues is [coroutines](https://en.wikipedia.org/wiki/Coroutine). GML does not have native support for coroutines, but, being a language with C-like syntax, that can be fixed with a bit of preprocessing.
+GMEdit includes a coroutine generator that creates state machines for scripts using `yield`
+and marked with a `#gmcr` tag.
 
-## General use
-To denote that a script should use coroutine syntax, include `#gmcr` at the beginning of it.
+## `yield`
 
-This enables you to use several additional keywords - most importantly, `yield`. Doing
+A `yield` keyword is exclusive to coroutines and will pause the coroutine's execution.
+
+You might do the following
+
 ```js
-yield value;
-```
-stores the given value and exits the script while preserving the current state.
-
-Scripts containing `yield` are restructured to accept a `context` value (an array containing script's local variables). First call to the script has the context as a non-array (e.g. `0`) and arguments passed as usual, and returns a context value. Subsequent calls only take the context value and return whether execution ended on `yield` (true) or finished (false). First element of the context array will contain the yield-ed or return-ed value.
-
----
-
-For an actual example, say, you want a simple way to loop over all elements of an array. You could do a coroutine script,
-```js
-/// array_foreach(array)
 #gmcr
-var arr = argument0;
-var len = array_length_1d(arr);
-for (var i = 0; i < len; i++) {
-    yield arr[i];
+function test() {
+	show_debug_message("hello")
+	yield 1;
+	show_debug_message("world")
 }
 ```
-and then use it like
-```js
-var iter = array_foreach(0, myarray);
-while (array_foreach(iter)) {
-    show_debug_message(iter[0]);
+And then use your coroutine like so:
+```gml
+var co = test();
+co.next(); // prints "hello"
+co.next(); // prints "world"
+```
+
+<details><summary>Generated code</summary>
+
+It's just a constructor with a "next" method that has a switch-block inside.
+
+```gml
+function test() {
+	return new test_coroutine();
+}
+function test_coroutine() constructor {
+	__label__ = 0;
+	result = undefined;
+	static next = function() {
+		while (true) switch (__label__) {
+		case 0/* [L2,c17] begin */:
+			show_debug_message("hello");
+			result = 1; __label__ = 1; return true;
+		case 1/* [L4,c2] post yield */:
+			show_debug_message("world");
+		default/* [L6,c1] end */:
+			result = undefined; __label__ = -1; return false;
+		}
+	}
 }
 ```
-which would `show_debug_message` each array element.
 
----
+</details>
 
-For sequential execution, you can store the context across multiple steps. Say, you have a boss that you want to dramatically explode. You could have a coroutine script like
+## Outputs
+
+So what about that `1`, you might ask? When a coroutine yields, it can return a value,
+which will be stored in the `result` variable and the `next()` call will return `true`.
+
+When the coroutine reaches its end or is terminated using `return` or `exit`,
+the final result (if any) is similarly stored in the `result` variable
+and the `next()` call will return `false`.
+
+This means that a coroutine can be "iterated" with a simple while-loop.
+
+Coroutine:
 ```js
-/// scr_explode()
 #gmcr
-repeat (15) {
-    scrSmallExplosion(x + random_range(-16, 16), y + random_range(-16, 16));
-    yield 3; // short pauses between small explosions
+function test() {
+	yield "A";
+	yield "B";
+	yield "C";
 }
-yield 15; // a longer pause between a pile of big explosions
-repeat (8) {
-    scrBigExplosion(x + random_range(-32, 32), y + random_range(-32, 32));
+```
+Use:
+```gml
+var co = test();
+while (co.next()) {
+	show_debug_message(co.result);
 }
-yield 35; // long pause before end
 ```
-initialize it in **Create** event,
-```js
-explode = scr_explode(0);
-alarm[0] = 1;
+Output:
+```text
+A
+B
+C
 ```
-and re-schedule **Alarm 0** based on yielded value,
+
+## Outputs (continued)
+
+But let's get to things that are _not_ easy to do by hand, like loops.
+
+Coroutine:
 ```js
-if (scr_explode(explode)) {
-    alarm[0] = explode[0];
-} else {
-    // (finished exploding)
-    instance_destroy();
+#gmcr
+function array_foreach_co(arr) {
+	var n = array_length(arr);
+	for (var i = 0; i < n; i++) {
+		yield arr[i];
+	}
+}
+```
+Use:
+```gml
+var co = array_foreach_co([1, 2, 3]);
+while (co.next()) {
+	show_debug_message(co.result);
+}
+```
+Output:
+```text
+1
+2
+3
+```
+
+<details><summary>Generated code</summary>
+
+Since we're yielding mid-loop, it has to be broken down into smaller parts.
+```gml
+function array_foreach_co(arr) {
+	var l_argc = argument_count;
+	var l_args = array_create(l_argc);
+	while (--l_argc >= 0) l_args[l_argc] = argument[l_argc];
+	return new array_foreach_co_coroutine(l_args);
+}
+function array_foreach_co_coroutine(_args) constructor {
+	__label__ = 0;
+	result = undefined;
+	__argument__ = _args;
+	static next = function() {
+		while (true) switch (__label__) {
+		case 0/* [L2,c28] begin */:
+			n = array_length(__argument__[0]);
+			i = 0;
+		case 1/* [L4,c2] check for */:
+			if (i >= n) { __label__ = 4; continue; }
+			result = __argument__[0][i]; __label__ = 2; return true;
+		case 2/* [L5,c3] post yield */:
+		case 3/* [L4,c2] post for */:
+			i++;
+			__label__ = 1; continue;
+		case 4/* [L4,c2] end for */:
+		default/* [L21,c0] end */:
+			result = undefined; __label__ = -1; return false;
+		}
+	}
 }
 ```
 
-## Labels and gotos
-As a side-effect of functionality done for coroutine support, the preprocessor also adds support for labels and [goto](https://en.wikipedia.org/wiki/Goto) statements. Syntax is as following:
+</details>
+
+## Inputs
+
+You can also take the values back into the coroutine when resuming:
+
+Coroutine:
 ```js
+#gmcr
+function test() {
+	show_debug_message("hello");
+	var who = yield 1;
+	show_debug_message(who);
+}
+```
+Use:
+```gml
+var co = test();
+co.next(); // prints "hello"
+co.next("world"); // prints "world"
+```
+
+## `local` and async resuming
+
+In a coroutine, `local` keyword references the current coroutine struct,
+not unlike how `self` references the current instance/structure in normal GML code.
+
+You can use this to pass a coroutine to a function called from it - 
+for example, have functions resume the coroutine after it calls them and yields:
+
+```js
+#gmcr
+function test_wait() {
+	show_debug_message("This shows instantly!")
+	yield coro_wait(local, 5);
+	show_debug_message("This shows after 5 seconds!")
+}
+```
+Helper:
+```gml
+function coro_wait(_coro, _time_in_s) {
+	var fn = method({ coro: _coro }, function() {
+		coro.next();
+	});
+	return call_later(_time_in_s, time_source_units_seconds, fn);
+}
+```
+Use:
+```gml
+test_wait().next();
+```
+
+## `label` and `goto`
+Since I already did this work anyway, you can also use labels and
+[goto statements](https://en.wikipedia.org/wiki/Goto) in code ran through coroutine generator.
+
+The syntax is as following:
+```cs
 label your_label_name: // ":" is optional
 goto your_label_name
 ```
-Now, there aren't many cases where you legitimately _need_ **goto**, but if you have some sort of complicated branched dialogue script, it can be better than writing an overblown switch() block yourself,
+Example:
 ```js
 #gmcr
-// ...
-if (condition) goto some;
-// ...
-label some:
-```
-Note that if you did not use `yield` together with `goto`, script will not be reorganized to take a context argument, so would be called as per usual.
-
-## Limitations
-Since preprocessor for this is a largely standalone program that is vaguely unaware of project state, some restrictions apply:
-
-* Enums/macros defined inside of a coroutine script are not visible outside of it (because they are inside of a comment).
-* Only value-like macros are supported (because it doesn't know their values at time of preprocessing).
-* Array-type local variables have to be initialized explicitly via `array_create` (because they are inside context array as-is).
-
-## Technical explanation
-The general idea is simple enough: to make it possible to resume execution mid-script, a *switch* block is used.
-
-So, if we had
-```js
-show_debug_message("one");
-yield;
-show_debug_message("two");
-```
-this could be translated as
-```js
-switch (argument0) {
-case 0:
-    show_debug_message("one");
-    return 1;
-case 1:
-    show_debug_message("two");
-default: return -1;
+function scr_goto_test() {
+	show_debug_message("one!");
+	goto myLabel;
+	show_debug_message("this won't be executed");
+	myLabel:
+	show_debug_message("two!");
 }
 ```
-which you could then call multiple times to do one "iteration" at a time.
-```js
-#event create
-step = 0;
-alarm[0] = 10;
 
-#event alarm0
-step = scr_test(step);
-if (step >= 0) alarm[0] = 10;
-```
-If we have local variables, they need to be saved as well, however. For this purpose the state-value can be upgraded to an array holding the offset, returned value, and local variables. So
+## "Flat" coroutines
+
+GMEdit's coroutine generator also supports "flat"/"linear" coroutines. These primarily exist for GameMaker versions that did not have structs and constructors, but you may also opt to use them in modern GameMaker versions by changing your tag line to
 ```js
-var i = 1;
-yield i;
-i += 1;
-return i;
+#gmcr linear
 ```
-would become
-```js
-var state = argument0;
-if (!is_array(state)) state = array_create(3);
-while (true) switch (state[1]) {
-case 0:
-    state[@2] = 1; // var i = 1;
-    state[@0] = state[2]; // yield i;
-    state[@1] = 1;
-    return true;
-case 1:
-    state[@2] += 1; // i += 1;
-    state[@0] = state[2]; // return i;
-    return false;
-default: state[@0] = 0; return false;
+
+"Flat" coroutines will store their state in an array instead of a struct, which takes up less memory, but changes how you would use your coroutines afterwards - so, instead of
+```gml
+var co = test(arr);
+while (co.next()) {
+	show_debug_message(co.result);
 }
 ```
-and used as
-```js
-#event create
-cr = scr_test(0);
-alarm[0] = 10;
-
-#event alarm0
-if (scr_test(cr)) {
-    show_debug_message("yield " + string(cr[0]));
-} else show_debug_message("return " + string(cr[0]));
+You would have to write
+```gml
+var co = test(0, arr);
+while (test(co)) {
+	show_debug_message(co[0]);
+}
 ```
+The way this works is that the coroutine function takes a prefix argument being the coroutine state - if that's an array, it'll do an iteration (like `.next()` would for standard coroutines). Otherwise it'll create a new coroutine and return it.
 
-With above in mind, the way actual preprocessor works is that original source code (with yields/gotos and `#gmcr` magic) is placed inside a comment while generated code sits above it; upon opening a file, the code is extracted from a comment; upon saving, implementation is re-generated before writing it and the code-comment to the file.
+## Use in GameMaker: Studio and GMS2.2.5
+
+In older GameMaker versions, you'll need to import
+[this extension](https://github.com/YellowAfterlife/GMEdit/blob/master/tests/gmcr_extension.gmx/gmcr.gmez)
+that provides some scripts to make up for lack of accessor chaining.
+
+## Alternatives
+
+- Juju's [Coroutines](https://github.com/JujuAdams/Coroutines) library implements coroutines through macro trickery involving function literals. This approach makes it possible to work with coroutines in GameMaker IDE relatively comfortably, but has a higher memory cost than GMEdit's pre-generated coroutines.
+- [Promises](https://github.com/YAL-GameMaker/Promise.gml/) can be used in place of coroutines for asynchronous code, though generally not code with conditions and loops.
