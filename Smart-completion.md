@@ -56,6 +56,7 @@ GMEdit has the following special built-in types:
   var b = spriteData[obj_some]; // shows a warning
   var b = spriteData[0]; // also shows a warning
   ```
+- `ckstruct<K, V>`, `CustomKeyStruct<K, V>`: same as above, but for structs (and `struct[$ key]` access).
 - `T?` (formally `Null<T>`): specified type or `undefined`.  
   `T` can be cast to `T?`, but casting `T?` back to value requires `as` - e.g. `var v:?int;` .. `i = v as int`.
 - `ds_map<K, V>`, `ds_list<T>`, `ds_grid<T>`, etc.: built-in data structure types.
