@@ -1,4 +1,4 @@
-GMEdit supports [standard](http://docs2.yoyogames.com/source/_build/1_overview/3_additional_information/jsdoc.html) and less-standard JSDoc tags for benefit of syntax highlighting, auto-completion, and argument information.
+GMEdit supports [standard](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Code_Editor_Properties/JSDoc_Script_Comments.htm) and less-standard JSDoc tags for benefit of syntax highlighting, auto-completion, and argument information.
 
 On this page, `[text]` inside "syntax" examples means that something is optional.
 
