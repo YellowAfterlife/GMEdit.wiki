@@ -1,3 +1,5 @@
+**UPDATE 2:** For GameMaker 2023 and newer, you should be using [Constructor](https://github.com/thennothinghappened/GMEdit-Constructor) plugin instead of builder.
+
 **UPDATE:** For GameMaker Studio 2, you can run the compiler from external software. Here's a plugin for GMEdit that allows you to compile and run your game without the IDE: https://github.com/YAL-GMEdit/builder/
 
 GameMaker: Studio does not allow external software to call its compiler directly, but you can have a small [AutoIt](https://www.autoitscript.com/site/autoit/) script that hits F5 ("run game" keyboard shortcut) in the associated GM window when you hit F5 in GMEdit:
