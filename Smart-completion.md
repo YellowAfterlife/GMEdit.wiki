@@ -1,4 +1,8 @@
 
+GMEdit can provide contextual syntax completion and syntax highlighting for variables and methods.
+
+In contrast to Feather (which largely tries to figure out types on its own)
+
 An [as of yet] unique feature of GMEdit is in being able to provide contextual syntax completion and syntax highlighting for variables and (2.3) methods.
 
 The premise is as following:
@@ -33,101 +37,9 @@ Types and fields are determined as following:
 
 ## Types in GMEdit
 
-GMEdit has the following special built-in types:
+### Supported types
+This is now [a separate page](Types) because it was taking up half of this one.
 
-- `any`: casts to and from any type.  
-  If type of something is not known, it is assumed to be `any`.
-- `void`: cannot be cast from or to.  
-  Can be used to mark variables that should never be touched or as a function return value (or, well, lack thereof)
-- `bool`: boolean values (true/false).  
-  As this is GML, can cast to/from `number` implicitly.
-- `number`: includes any numeric values, such as reals and int64s.
-- `int`: currently an alias for `number` and provided for convenience.
-- `string`: string values and literals.
-- `undefined`: the built-in `undefined` value is this type.
-- `array`, `array<T>`: a generic array or an array of specified type accordingly.  
-  You can cast `array<int>` to `array` and vice versa, but not `array<int>` to `array<string>`, for example.  
-  You can also use `T[]` in place of `array<T>` for convenience.
-- `ckarray<K, V>`, `CustomKeyArray<K, V>`: an array with a specific key/index type.  
-  This is good for cases when the key is _technically_ an integer (e.g. a resource ID) but doesn't implicitly cast to it as far as type checking goes, e.g.
-  ```ts
-  var spriteData:ckarray<sprite, int> = ...;
-  var a = spriteData[spr_somme]; // OK
-  var b = spriteData[obj_some]; // shows a warning
-  var b = spriteData[0]; // also shows a warning
-  ```
-- `ckstruct<K, V>`, `CustomKeyStruct<K, V>`: same as above, but for structs (and `struct[$ key]` access).
-- `T?` (formally `Null<T>`): specified type or `undefined`.  
-  `T` can be cast to `T?`, but casting `T?` back to value requires `as` - e.g. `var v:?int;` .. `i = v as int`.
-- `ds_map<K, V>`, `ds_list<T>`, `ds_grid<T>`, etc.: built-in data structure types.
-- `specified_map<...field:type, defaultType>`: a map with known keys.  
-  GMEdit uses this for different kinds of `async_load`, but you can also use this yourself for JSON - e.g. `specified_map<i:int, s:string, void>` would allow `map[?"i"]` and `map[?"s"]` (and type them accordingly) while forbidding any other key access.
-- `object`: any object/instance can be cast to this type.  
-  Handy for [type constraints](JSDoc-tags#template)!
-- `struct`: any struct-based value can be cast to this type.
-- `asset`: any resource (sprites, objects, etc.) can be cast to this type.
-- `type<T>`: a reference to a type.  
-  If you have a `@hint`-based type, e.g.
-  ```js
-  globalvar Some; Some = function(a, b) constructor {
-      // ...
-  }
-  /// @hint new Some(a, b)
-  /// @hint Some.staticFunc(a, b)
-  ```
-  referencing `Some` directly will have it typed as `type<Some>`.
-- `A|B` or `(A|B)`: either of types.  
-  So, for example, you can do `number|string`, or even more types.  
-  Parentheses are convenient for grouping - e.g. you can use `(A|B|C)[]` to declare an array that contains values of types A, B, or C.  
-  You can cast values of any of types to either-type, but casting from either-type to a specific type requires use of `as`.    
-  Can also be used `either<A, B...>`.
-- `function<argType1, argType2, ..., returnType>`: a function with a matching signature.  
-  If a function returns nothing, `returnType` can be `void`.  
-  For functions with trailing arguments, use `rest<type>`.  
-  Examples:  
-  ```ts
-  var _clamp:function<number, number, number> = clamp;
-  var _min:function<rest<number>, number> = min;
-  var _show_debug_message:function<any, void> = show_debug_message;
-  ```
-- `[A, B]`: a tuple - that is, a fixed-size array with per-index types.  
-  Since arrays use less memory than structs, they can be beneficial for small sets of data.  
-  Examples:
-  ```haxe
-  var v2:tuple<number, string> = [1, "hi!"];
-  v2[0] = ""; // will warn
-  v2[2] = 0; // also will warn
-  
-  var v3:tuple<x:number, y:number, z:number> = [1, 2, 3]; // with field labels
-  ```
-  Can also be used as `tuple<A, B, ...>`;  
-  If the last type is `rest<something>`, the tuple will accept trailing values.
-- `tuple<enum_name>` or `enum_name: automatic tuple for enum items.  
-  This complements [type magic](Using-type-magic). Types for individual enum items can be defined as following:
-  ```cs
-  enum v_enum_tuple {
-  	an_int, /// @is {int}
-  	a_string, /// @is {string}
-  	sizeof
-  }
-  ```
-- `buffer_auto_type`: a special type for buffer-related functions.  
-  If your function has an argument typed as `buffer_type`, setting a subsequent argument's or return's type to `buffer_auto_type` will dynamically change it based on what type was passed in - e.g. `int` for `buffer_s32` or `string` for `buffer_string`.  
-  ```js
-  /// @param {buffer} buf
-  /// @param {buffer_type} type
-  /// @param {buffer_auto_type} value
-  function my_buffer_write(buf, type, value) { ... }
-  // my_buffer_write(buf, buffer_s32, "hi") would show a warning
-  
-  /// @param {buffer} buf
-  /// @param {buffer_type} type
-  /// @returns {buffer_auto_type} value
-  function my_buffer_read(buf, type) { ... }
-  // x = my_buffer_read(buf, buffer_string) would show a warning
-  ```
-  GMEdit uses this for a lot of built-in `buffer_*` functions
-  
 ### `X as Y`
 
 Allows to explicitly cast an expression to a compatible type - such as casting `int?` to `int` or picking a specific one of either-types.
