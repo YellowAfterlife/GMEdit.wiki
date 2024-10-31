@@ -1,6 +1,7 @@
 ## Better workflow:
 
 * [Smart auto-completion](Smart-completion)
+* [Types](Types)
 * [JSDoc tags](JSDoc-tags) (incl. additional ones)
 * [@hint tag](Using-@hint-comments) (mostly 2.3)
 
