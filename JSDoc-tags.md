@@ -27,7 +27,7 @@ This information is then used in auto-completion, error checking, and argument h
 ```js
 /// @param [{argType}] argName [description]
 ```
-Types can be provided in curly brackets `{}`, but are as of yet unused.
+Types can be provided in curly brackets `{}` and are used for [smart completion](Smart-completion) and linter type checks.
 
 Optional parameters can be marked via `[argName]`, `?argName`, or `argName=value`.
 
