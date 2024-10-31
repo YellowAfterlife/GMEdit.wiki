@@ -53,7 +53,7 @@ Marks the return type for a script/function.
 ```js
 /// @returns {returnType} [description]
 ```
-This doesn't affect anything, but the type will be shown inside auto-completion and argument help.
+Similarly used for completion and type checks.
 
 **Aliases:** `@return`
 
