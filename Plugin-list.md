@@ -67,6 +67,16 @@ Discord status from GMEdit in discord
 
 ---
 
+## GMEdit-Constructor
+
+![image](https://github.com/user-attachments/assets/206f7737-bb48-4244-a187-016a99aaaa56)
+
+A modern-GM replacement for builder using GameMaker's new, _documented_ compilation toolchain, making it more stable and flexible to GM's changes.
+
+[GitHub repository](https://github.com/thennothinghappened/GMEdit-Constructor)
+
+---
+
 Submission format:
 ```md
 
