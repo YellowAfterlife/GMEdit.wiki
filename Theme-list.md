@@ -55,6 +55,15 @@ One Dark theme for GMEdit.
 
 [Download](https://github.com/iiviigames/Sublimate/)
 
+
+---
+
+## everforest (dark-medium)
+![](https://github.com/user-attachments/assets/84d98413-c607-4611-a93a-705f9684c95f)
+everforest theme for GMEdit
+
+[Download](https://github.com/tthrelfo/everforest-gmedit)
+
 ---
 
 Submission format:
