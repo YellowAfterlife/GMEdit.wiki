@@ -188,7 +188,7 @@ function my_func() {}
 then `my_func(string_repeat, "", "")` will show a warning because
 `string_repeat`'s second argument is a number, not a string.
 
-## `head_params_of<T>`
+## `params_of_nl<T>`
 Like above, but omits the last type parameter -
 good for `function<>` specifically (where the last parameter is the return type).
 
