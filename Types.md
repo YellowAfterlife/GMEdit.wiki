@@ -156,7 +156,7 @@ var v3:tuple<x:number, y:number, z:number> = [1, 2, 3]; // with field labels
 ```
 If the last type is `rest<something>`, the tuple will accept trailing values.
 
-## `tuple<enum_name>` or `enum_name`
+## `enum_tuple<enum_name>` or `enum_name`
 Automatic tuple for enum items.
 
 This complements [type magic](Using-type-magic).
