@@ -1,5 +1,5 @@
 Big code example, simply run in an isolated gml file, open it externally with something like notepad, and observe all the errors.
-```gml
+```js
 #import array.* as array
 
 var q:array = [], p;
